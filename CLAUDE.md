@@ -6,7 +6,8 @@ sums up what is needed to carry on without earlier conversations. **There are no
 only says where they live.
 
 **Abzu Studio web rules**: [docs/web-rules.md](docs/web-rules.md) govern every change (minimum weight,
-nothing hardcoded, every change removes what it replaces, glass only on controls, CI, weekly releases).
+nothing hardcoded, every change removes what it replaces, glass only on controls, CI, weekly releases, pull requests titled `area: what changes` with one
+label and merged with rebase by whoever opened them, commits authored by `abzu-studio`).
 Public repository under the AGPL-3.0: never write operational or customer data here.
 
 ## What it is
