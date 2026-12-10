@@ -77,4 +77,4 @@ the GitHub release with the production package (`dist/` with the PHP API) attach
 commits that week, nothing ships. It can also be run by hand (Actions → Weekly release → Run workflow)
 for an urgent fix (`patch`). A release never deploys: each installation decides when to update.
 
-Made by Enki · Abzu Studio
+Built by Enki · Abzu Studio
