@@ -1,0 +1,57 @@
+# CI for every PR and for main: lint, types, tests, build and size budget; then the PHP API against
+# MySQL (engine, round trip, dry run and cutover from JSON) with the demo data.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - run: npm run size-check
+
+  php:
+    runs-on: ubuntu-latest
+    needs: web
+    env:
+      MYSQL_USER: root
+      MYSQL_PWD: root
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with: { php-version: '8.3', extensions: pdo_mysql, coverage: none }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - name: PHP syntax
+        run: for f in php/*.php tests/php/*.php; do php -l "$f"; done
+      - name: shellcheck
+        run: shellcheck scripts/*.sh
+      - name: Runner MySQL
+        # the mysql client reads MYSQL_PWD but not MYSQL_USER, so the user goes in ~/.my.cnf
+        run: |
+          sudo systemctl start mysql.service
+          printf '[client]\nuser=root\npassword=root\n' > ~/.my.cnf
+      - run: npm run seed-demo
+      - run: bash scripts/mysql-engine-test.sh
+      - run: bash scripts/mysql-roundtrip.sh demo-data/workspace.json
+      - run: bash scripts/mysql-dry-run.sh demo-data/workspace.json
+      - run: bash scripts/mysql-cutover-test.sh demo-data/workspace.json
