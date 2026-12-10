@@ -85,6 +85,11 @@ Flat modules, a black dot-matrix screen and flat keys with a pilot light. Two ed
 | `--E` | `#8F8CF0` | Excused (periwinkle, far from the gold) |
 | `--bg` / `--mod` / `--ink` | `#F1F1EF` / `#FFFFFF` / `#141415` (white) | Base |
 
+Background and glass: `src/web/field.ts` draws the abzu field (WebGL2, two passes: water per dot
+cell, then dots) and, only while it moves (`html.glass`), liquid glass under the page title's keys
+(`.title .actions .key`): the gold key tinted gold, others clear, swelling once when pressed. Still with
+"Reduce motion"; a device that cannot keep up goes `html.quiet`; without WebGL2 the page stays flat.
+
 Fonts: Geist (interface), Geist Mono, Doto (dot matrix). README screenshots in `docs/media/` (fictional demo data).
 
 ## Local development
