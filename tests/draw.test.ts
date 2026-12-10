@@ -12,7 +12,7 @@ const vol = (volunteeringId: string, personId: string, status: VolunteerStatus):
 function space(): Space {
   // History: ana 3 overall (2 in health), bea 1 (1 in health), car 1 (0 in health), dan 0, eva 0.
   return {
-    id: 's', name: 's', timeZone: 'America/Puerto_Rico',
+    id: 's', name: 's', timeZone: 'America/New_York',
     people: ['ana', 'bea', 'car', 'dan', 'eva'].map(person),
     groups: [], memberships: [], periods: [], components: [{ id: 'c', name: 'C' }],
     categories: [{ id: 'health', name: 'Salud', componentId: 'c' }, { id: 'food', name: 'Comida', componentId: 'c' }],

@@ -19,7 +19,7 @@ const mark = (eventId: string, personId: string, status: Attendance['status'], i
 
 function fixture(): Space {
   const s: Space = {
-    id: 'space', name: 'Prueba Adê', timeZone: 'America/Puerto_Rico',
+    id: 'space', name: 'Prueba Adê', timeZone: 'America/New_York',
     people: [person('ana', 'Ana Pérez'), person('bea', 'Beatriz'), person('car', 'Carla')],
     components: [{ id: 'service', name: 'Servicio' }],
     categories: [{ id: 'health', name: 'Salud', componentId: 'service' }],
