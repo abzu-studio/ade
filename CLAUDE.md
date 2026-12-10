@@ -85,7 +85,7 @@ Flat modules, a black dot-matrix screen and flat keys with a pilot light. Two ed
 | `--E` | `#8F8CF0` | Excused (periwinkle, far from the gold) |
 | `--bg` / `--mod` / `--ink` | `#F1F1EF` / `#FFFFFF` / `#141415` (white) | Base |
 
-Fonts: Geist (interface), Geist Mono, Doto (dot matrix). Current screenshots in `docs/screens/oro/`.
+Fonts: Geist (interface), Geist Mono, Doto (dot matrix). README screenshots in `docs/media/` (fictional demo data).
 
 ## Local development
 

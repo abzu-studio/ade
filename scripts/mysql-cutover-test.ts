@@ -21,7 +21,7 @@ const check = (name: string, ok: boolean, detail = '') => { console.log(`${ok ? 
 const post = (path: string, body: object) => fetch(path, { method: 'POST', headers: { 'content-type': 'application/json', 'X-Ade': '1' }, body: JSON.stringify(body) });
 const sorted = (v: unknown) => JSON.parse(JSON.stringify(v, (_k, x) => (Array.isArray(x) && x.every((y) => y && typeof y === 'object' && 'id' in y) ? [...x].sort((a, b) => (a.id < b.id ? -1 : 1)) : x)));
 
-check('account created', (await post('api/auth/setup', { name: 'J', email: 'j@ejemplo.org', password: 'una-clave-larga' })).ok);
+check('account created', (await post('api/auth/setup', { name: 'Admin', email: 'admin@example.org', password: 'una-clave-larga' })).ok);
 let s = await engine.load();
 check('starts on JSON', engine.storage() === 'json' && s.spaces.length > 0, engine.storage());
 check('MySQL ready', await engine.cutoverReady());
@@ -52,6 +52,6 @@ check('log starts with the import', log.length === 1 && log[0].label === 'Import
 // And editing on MySQL keeps working.
 const id = json.spaces[0].id;
 const p = s.spaces[0].space!.people[0];
-s = await engine.run(`/api/spaces/${id}/edit`, { edit: { kind: 'person', value: { ...p, name: p.name + ' ✓' } }, label: 'after the move' }, 'J');
+s = await engine.run(`/api/spaces/${id}/edit`, { edit: { kind: 'person', value: { ...p, name: p.name + ' ✓' } }, label: 'after the move' }, 'Admin');
 check('edit after the move', (await engine.load()).spaces.find((x) => x.id === id)!.space!.people.find((x) => x.id === p.id)!.name === p.name + ' ✓');
 if (failures) process.exit(1);

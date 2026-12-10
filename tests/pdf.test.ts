@@ -5,7 +5,7 @@ import type { Space } from '../src/core/domain';
 import { defaultTemplate, generate, interpolate } from '../src/web/pdf';
 
 const space: Space = {
-  id: 'space', name: 'Prueba Adê', timeZone: 'America/Puerto_Rico',
+  id: 'space', name: 'Prueba Adê', timeZone: 'America/New_York',
   people: [{ id: 'ana', name: 'Ana Pérez', email: '', active: true, notes: '' }, { id: 'bea', name: 'Beatriz', email: '', active: true, notes: '' }],
   components: [{ id: 'service', name: 'Servicio' }], categories: [], groups: [], memberships: [], periods: [],
   events: [{ id: 'event', name: 'Feria de salud', date: '2026-03-10', time: '09:00', componentId: 'service', categoryId: null, status: 'scheduled', capacity: 3, countsForAttendance: true, participantIds: ['ana', 'bea'], notes: '' }],

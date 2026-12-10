@@ -26,7 +26,7 @@ check('account created', setup.ok, String(setup.status));
 let s = await engine.load();
 check('MySQL mode', engine.storage() === 'mysql' && s.spaces.length === 0, engine.storage());
 
-s = await engine.run('/api/spaces', { name: 'Coro', timeZone: 'America/Puerto_Rico' }, 'Prueba');
+s = await engine.run('/api/spaces', { name: 'Coro', timeZone: 'America/New_York' }, 'Prueba');
 const id = s.spaces[0].id;
 const person = { id: newID(), name: 'Ana', email: 'ana@ejemplo.org', active: true, notes: '' };
 const component = { id: newID(), name: 'Ensayos' };
@@ -34,7 +34,7 @@ for (const [label, edit] of [
   ['persona', { kind: 'person', value: person }],
   ['componente', { kind: 'component', value: component }],
   ['renombrar', { kind: 'person', value: { ...person, name: 'Ana María' } }],
-  ['ajustes', { kind: 'settings', name: 'Coro Abzu', timeZone: 'America/Puerto_Rico' }],
+  ['ajustes', { kind: 'settings', name: 'Coro Abzu', timeZone: 'America/New_York' }],
 ] as const) s = await engine.run(`/api/spaces/${id}/edit`, { edit, label }, 'Prueba');
 
 const mine = s.spaces[0].space;
@@ -71,6 +71,6 @@ check('old version → Stale', stale);
 const fresh = await engine.load();
 check('after reloading, the other tab\'s change shows', fresh.spaces[0].space?.people[0].name === 'Ana B.');
 
-const dup = await post('api/v2/spaces', { id, name: 'x', timeZone: 'America/Puerto_Rico' });
+const dup = await post('api/v2/spaces', { id, name: 'x', timeZone: 'America/New_York' });
 check('repeated space → 422', dup.status === 422, String(dup.status));
 if (failures) process.exit(1);
